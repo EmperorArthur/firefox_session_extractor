@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+authors = [
+  {name = "Arthur Moore", email = "git@cd-net.net"}
+]
+description = "Extract information about Firefox Sessions"
+license = "MIT"
+readme = "README.md"
+keywords = [ "Firefox", "Mozilla", "Session", "jsonlz4" ]
+classifiers = [
+     "Development Status :: 3 - Alpha",
+]
+requires-python = ">=3.13"
+dependencies = [
+    "lz4"
+]
+version="0.1.0"
+
+[project.optional-dependencies]
+dev = [
+    "black",
+    "pytest"
+]
+
+[project.urls]
+Homepage = "https://github.com/EmperorArthur/firefox_session_extractor/"
+Repository = "https://github.com/EmperorArthur/firefox_session_extractor.git"
+
+[project.scripts]
+mozlz4 = "firefox_session.MozLz4:cli"
+firefox_session = "firefox_session.FirefoxSessionData:cli"
